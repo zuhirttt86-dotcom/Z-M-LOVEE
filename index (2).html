@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>لـ حبيبتي</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  padding:0;
+  font-family:'Cairo',sans-serif;
+  background:linear-gradient(135deg,#1c1f2b,#2f3b5c);
+  color:#fff;
+}
+.lock{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.lock-box{
+  background:rgba(255,255,255,0.15);
+  padding:35px;
+  border-radius:18px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(0,0,0,0.4);
+}
+.lock-box h2{
+  margin-bottom:20px;
+  color:#ffd6e4;
+}
+.lock-box input{
+  padding:12px;
+  font-size:18px;
+  border-radius:10px;
+  border:none;
+  width:220px;
+  text-align:center;
+}
+.lock-box button{
+  margin-top:15px;
+  padding:10px 25px;
+  font-size:18px;
+  border:none;
+  border-radius:25px;
+  background:#ff5c8a;
+  color:#fff;
+  cursor:pointer;
+}
+.error{
+  margin-top:10px;
+  color:#ffd1dc;
+}
+.container{
+  max-width:650px;
+  margin:70px auto;
+  padding:35px;
+  background:rgba(255,255,255,0.14);
+  border-radius:18px;
+  box-shadow:0 20px 45px rgba(0,0,0,0.4);
+  display:none;
+}
+h1{
+  font-size:32px;
+  margin-bottom:25px;
+  color:#ffd6e4;
+}
+.message{
+  font-size:24px;
+  line-height:2;
+  white-space:pre-line;
+  border-right:4px solid #ff9ebc;
+  padding-right:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="lock" id="lock">
+  <div class="lock-box">
+    <h2>🔐 كلمة السر</h2>
+    <input type="password" id="pass" placeholder="اكتبي تاريخنا 🤍">
+    <br>
+    <button onclick="unlock()">فتح 💛</button>
+    <div class="error" id="error"></div>
+  </div>
+</div>
+
+<div class="container" id="content">
+  <h1>💛 هذه الصفحة إلك 💛</h1>
+  <div class="message">
+    حبيبتي 🤍  
+    هاي الصفحة سويتها مخصوص إلك  
+    وكل كلمة فيها طالعة من قلبي  
+    بحبك قد الدنيا 💛
+  </div>
+</div>
+
+<script>
+function unlock(){
+  const pass = document.getElementById("pass").value;
+  const error = document.getElementById("error");
+
+  if(pass === "2024"){
+    document.getElementById("lock").style.display = "none";
+    document.getElementById("content").style.display = "block";
+  }else{
+    error.innerText = "كلمة السر غلط 💔";
+  }
+}
+</script>
+
+</body>
+</html>
